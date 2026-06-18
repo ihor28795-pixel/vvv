@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamont FTP Scanner</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐘 Mamont FTP Scanner</h1>
+            <p class="subtitle">Обнаружение секретов в FTP-хранилищах</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>🔌 Подключение к FTP</h2>
+                <form id="scanForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🌐 Хост</label>
+                            <input type="text" id="host" placeholder="ftp.example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>🔌 Порт</label>
+                            <input type="number" id="port" value="21" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>👤 Пользователь</label>
+                            <input type="text" id="username" placeholder="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>🔑 Пароль</label>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📁 Путь</label>
+                            <input type="text" id="path" value="/">
+                        </div>
+                        <div class="form-group">
+                            <label>📋 Протокол</label>
+                            <select id="protocol">
+                                <option value="ftp">FTP</option>
+                                <option value="ftps">FTPS</option>
+                                <option value="sftp">SFTP</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🧵 Потоки</label>
+                            <input type="number" id="workers" value="10" min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>📏 Глубина</label>
+                            <input type="number" id="depth" value="5" min="1" max="10">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🔍 Начать сканирование</button>
+                </form>
+            </div>
+
+            <div id="statusCard" class="card" style="display:none;">
+                <h2>📊 Статус</h2>
+                <div id="statusMessage">Подготовка...</div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width:0%;"></div>
+                </div>
+                <div id="progressText">0%</div>
+            </div>
+
+            <div id="resultsCard" class="card" style="display:none;">
+                <h2>📈 Результаты сканирования</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalFiles">0</span>
+                        <span class="stat-label">📁 Всего файлов</span>
+                    </div>
+                    <div class="stat-item danger">
+                        <span class="stat-value" id="secretsFound">0</span>
+                        <span class="stat-label">🔴 Секретов</span>
+                    </div>
+                    <div class="stat-item warning">
+                        <span class="stat-value" id="suspiciousFound">0</span>
+                        <span class="stat-label">⚠️ Подозрительных</span>
+                    </div>
+                    <div class="stat-item success">
+                        <span class="stat-value" id="scanTime">0s</span>
+                        <span class="stat-label">⏱️ Время</span>
+                    </div>
+                </div>
+
+                <div id="secretsList">
+                    <h3>🔴 Найденные секреты</h3>
+                    <div id="secretsContainer"></div>
+                </div>
+
+                <div id="suspiciousList">
+                    <h3>⚠️ Подозрительные файлы</h3>
+                    <div id="suspiciousContainer"></div>
+                </div>
+
+                <div class="actions">
+                    <button onclick="exportReport('json')" class="btn btn-secondary">📊 JSON</button>
+                    <button onclick="exportReport('csv')" class="btn btn-secondary">📈 CSV</button>
+                    <button onclick="exportReport('txt')" class="btn btn-secondary">📄 TXT</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Mamont FTP Scanner v1.0 • Работает на Go</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
